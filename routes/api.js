@@ -9,3 +9,8 @@ const uploadMiddleware = require("../middlewares/uploadMiddleware");
 router.post("/register", penulisController.register);
 router.post("/login", penulisController.login);
 
+router.get("/genre", authMiddleware, genreController.getAllGenre);
+router.post("/genre", authMiddleware, genreController.create);
+router.put("/genre/:id", authMiddleware, genreController.update);
+router.delete("/genre/:id", authMiddleware, genreController.remove);
+
