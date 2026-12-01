@@ -27,7 +27,8 @@ module.exports=(sequelize,DataTypes)=>{
             type:DataTypes.INTEGER,
             allowNull:false
         }
-        
+
+
     },{
 
         tableName:'komiks',
@@ -48,4 +49,4 @@ module.exports=(sequelize,DataTypes)=>{
     };
 
     return Komik;
-}
+},
