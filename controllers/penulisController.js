@@ -27,3 +27,31 @@ async function register(req, res) {
     }
 }
 
+async function login(req, res) {
+    try {
+        const { email, password } = req.body;
+        if (!email || !password) {
+            return res.status(400).json({ message: 'Email dan password harus diisi' });
+        }
+
+        const penulis = await Penulis.findOne({ where: { email } });
+
+        const isPasswordValid = penulis && await bcrypt.compare(password, penulis.password);
+
+        if (!isPasswordValid) {
+            return res.status(401).json({ message: 'Email atau password salah' });
+        }
+
+        const token = jwt.sign(
+            { id: penulis.id, email: penulis.email },
+            process.env.JWT_SECRET || 'secret_key',
+            { expiresIn: '1h' }
+        );
+
+        return res.status(200).json({ message: 'Login berhasil', token });
+
+    } catch (error) {
+        return res.status(500).json({ message: error.message });
+    }
+}
+
