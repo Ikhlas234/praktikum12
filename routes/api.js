@@ -14,3 +14,9 @@ router.post("/genre", authMiddleware, genreController.create);
 router.put("/genre/:id", authMiddleware, genreController.update);
 router.delete("/genre/:id", authMiddleware, genreController.remove);
 
+router.get("/komik", authMiddleware, komikController.getAll);
+router.get("/komik/:id", authMiddleware, komikController.getById);
+router.post("/komik", authMiddleware, uploadMiddleware.single("gambar"), komikController.create);
+router.put("/komik/:id", authMiddleware, komikController.update);
+router.delete("/komik/:id", authMiddleware, komikController.deleteKomik);
+
