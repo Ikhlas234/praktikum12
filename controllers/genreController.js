@@ -48,3 +48,21 @@ async function update(req, res) {
     }
 }
 
+async function remove(req, res) {
+    try {
+        const {id} = req.params;
+        const genre = await Genre.findByPk(id, {include: [{model: Komik, as: 'komiks'}]});
+        if (!genre) {
+            return res.status(404).json({message: 'Genre tidak ditemukan'});
+        }
+        if (genre.komiks && genre.komiks.length > 0) {
+            return res.status(400).json({message: 'Genre tidak dapat dihapus karena masih digunakan oleh komik'});
+        }
+
+        await genre.destroy();
+        return res.status(200).json({message: 'Genre berhasil dihapus'});
+    }catch (error) {
+        return res.status(500).json({message: error.message});
+    }
+}
+
