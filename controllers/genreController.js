@@ -66,3 +66,4 @@ async function remove(req, res) {
     }
 }
 
+module.exports = {getAllGenre, create, update, remove};
