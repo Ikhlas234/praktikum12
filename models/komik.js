@@ -28,7 +28,7 @@ module.exports=(sequelize,DataTypes)=>{
             allowNull:false
         }
 
-
+        
     },{
 
         tableName:'komiks',
@@ -40,13 +40,13 @@ module.exports=(sequelize,DataTypes)=>{
             foreignKey:'penulis_id',
             as:'penulis'
         });
-        Komik.belongsTomany(models.Genre,{
+        Komik.belongsToMany(models.Genre,{
             through:'Komik_Genres',
             foreignKey:'komik_id',
-            otherKey:'genre_id'
+            otherKey:'genre_id',
             as:'genres'
         });
     };
 
     return Komik;
-},
+}
